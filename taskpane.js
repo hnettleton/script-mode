@@ -1,6 +1,13 @@
 /* Script Modes — switches the current paragraph between script styles.
    The style names below must match the styles in Script Template.dotx. */
 
+const VERSION = "1.3";
+
+function setWatch(text) {
+  const el = document.getElementById("watch");
+  if (el) el.textContent = "Version " + VERSION + " · Return watcher: " + text;
+}
+
 const MODES = [
   { id: "CHARACTER",     style: "Character" },
   { id: "PARENTHETICAL", style: "Parenthetical" },
@@ -53,7 +60,7 @@ async function applyMode(pick) {
   } catch (err) {
     handlingReturn = false;
     console.error(err);
-    setStatus("Couldn't switch mode. Is this document made from Script Template? (The script styles need to be in the document.)", true);
+    setStatus("Error: " + (err.message || err) + ". Couldn't switch mode. Is this document made from Script Template? (The script styles need to be in the document.)", true);
   }
 }
 
@@ -111,6 +118,7 @@ async function onParagraphAdded(event) {
   if (handlingReturn) return;
   if (event && event.source && event.source !== "Local") return;
   handlingReturn = true;
+  setWatch("on (last Return seen " + new Date().toLocaleTimeString() + ")");
   try {
     await Word.run(async (context) => {
       for (const id of (event.paragraphIds || [])) {
@@ -152,19 +160,21 @@ async function onParagraphAdded(event) {
     });
   } catch (err) {
     console.error(err);
+    setWatch("error: " + (err.message || err));
   } finally {
     handlingReturn = false;
   }
 }
 
 async function watchReturns() {
-  if (!Office.context.requirements.isSetSupported("WordApi", "1.6")) return;
+  if (!Office.context.requirements.isSetSupported("WordApi", "1.6")) { setWatch("not supported in this Word version"); return; }
   try {
     await Word.run(async (context) => {
       context.document.onParagraphAdded.add(onParagraphAdded);
       await context.sync();
     });
-  } catch (err) { console.error(err); }
+    setWatch("on");
+  } catch (err) { console.error(err); setWatch("error: " + (err.message || err)); }
 }
 
 Office.onReady(() => {
