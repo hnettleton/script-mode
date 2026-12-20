@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
   <Id>b80de69b-6a7c-4e04-82b7-9fb4b6ff18cc</Id>
-  <Version>1.1.1.0</Version>
+  <Version>1.2.0.0</Version>
   <ProviderName>Henry</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Script Modes"/>
@@ -65,23 +65,23 @@
                 <Icon><bt:Image size="16" resid="I.character.16"/><bt:Image size="32" resid="I.character.32"/><bt:Image size="80" resid="I.character.80"/></Icon>
                 <Action xsi:type="ExecuteFunction"><FunctionName>CHARACTER</FunctionName></Action>
               </Control>
-              <Control xsi:type="Button" id="Btn.DIALOGUE">
-                <Label resid="L.DIALOGUE"/>
-                <Supertip><Title resid="L.DIALOGUE"/><Description resid="D.DIALOGUE"/></Supertip>
-                <Icon><bt:Image size="16" resid="I.dialogue.16"/><bt:Image size="32" resid="I.dialogue.32"/><bt:Image size="80" resid="I.dialogue.80"/></Icon>
-                <Action xsi:type="ExecuteFunction"><FunctionName>DIALOGUE</FunctionName></Action>
-              </Control>
               <Control xsi:type="Button" id="Btn.PARENTHETICAL">
                 <Label resid="L.PARENTHETICAL"/>
                 <Supertip><Title resid="L.PARENTHETICAL"/><Description resid="D.PARENTHETICAL"/></Supertip>
                 <Icon><bt:Image size="16" resid="I.parenthetical.16"/><bt:Image size="32" resid="I.parenthetical.32"/><bt:Image size="80" resid="I.parenthetical.80"/></Icon>
                 <Action xsi:type="ExecuteFunction"><FunctionName>PARENTHETICAL</FunctionName></Action>
               </Control>
-              <Control xsi:type="Button" id="Btn.STAGEDIRECTION">
-                <Label resid="L.STAGEDIRECTION"/>
-                <Supertip><Title resid="L.STAGEDIRECTION"/><Description resid="D.STAGEDIRECTION"/></Supertip>
+              <Control xsi:type="Button" id="Btn.DIALOGUE">
+                <Label resid="L.DIALOGUE"/>
+                <Supertip><Title resid="L.DIALOGUE"/><Description resid="D.DIALOGUE"/></Supertip>
+                <Icon><bt:Image size="16" resid="I.dialogue.16"/><bt:Image size="32" resid="I.dialogue.32"/><bt:Image size="80" resid="I.dialogue.80"/></Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>DIALOGUE</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="Btn.ACTION">
+                <Label resid="L.ACTION"/>
+                <Supertip><Title resid="L.ACTION"/><Description resid="D.ACTION"/></Supertip>
                 <Icon><bt:Image size="16" resid="I.direction.16"/><bt:Image size="32" resid="I.direction.32"/><bt:Image size="80" resid="I.direction.80"/></Icon>
-                <Action xsi:type="ExecuteFunction"><FunctionName>STAGEDIRECTION</FunctionName></Action>
+                <Action xsi:type="ExecuteFunction"><FunctionName>ACTION</FunctionName></Action>
               </Control>
               <Control xsi:type="Button" id="Btn.LYRIC">
                 <Label resid="L.LYRIC"/>
@@ -147,7 +147,7 @@
         <bt:String id="L.CHARACTER" DefaultValue="Character"/>
         <bt:String id="L.DIALOGUE" DefaultValue="Dialogue"/>
         <bt:String id="L.PARENTHETICAL" DefaultValue="Parenthetical"/>
-        <bt:String id="L.STAGEDIRECTION" DefaultValue="Stage Direction"/>
+        <bt:String id="L.ACTION" DefaultValue="Action"/>
         <bt:String id="L.LYRIC" DefaultValue="Lyric"/>
         <bt:String id="L.SONGTITLE" DefaultValue="Song Title"/>
         <bt:String id="L.SCENEHEADING" DefaultValue="Scene Heading"/>
@@ -162,7 +162,7 @@
         <bt:String id="D.CHARACTER" DefaultValue="Character name, left-aligned at 2.5 in."/>
         <bt:String id="D.DIALOGUE" DefaultValue="Spoken lines, full width."/>
         <bt:String id="D.PARENTHETICAL" DefaultValue="Short acting note inside dialogue."/>
-        <bt:String id="D.STAGEDIRECTION" DefaultValue="Italic stage direction, indented 2 in."/>
+        <bt:String id="D.ACTION" DefaultValue="Action and stage directions, italic, indented 2 in."/>
         <bt:String id="D.LYRIC" DefaultValue="Sung lines, caps, indented 1 in."/>
         <bt:String id="D.SONGTITLE" DefaultValue="Song number and title."/>
         <bt:String id="D.SCENEHEADING" DefaultValue="Act and scene heading."/>

@@ -2,19 +2,20 @@
    The style names below must match the styles in Script Template.dotx. */
 
 const MODES = [
-  { id: "CHARACTER",      style: "Character" },
-  { id: "DIALOGUE",       style: "Dialogue" },
-  { id: "PARENTHETICAL",  style: "Parenthetical" },
-  { id: "STAGEDIRECTION", style: "Stage Direction" },
-  { id: "LYRIC",          style: "Lyric" },
-  { id: "SONGTITLE",      style: "Song Title" },
-  { id: "SCENEHEADING",   style: "Scene Heading" },
+  { id: "CHARACTER",     style: "Character" },
+  { id: "PARENTHETICAL", style: "Parenthetical" },
+  { id: "DIALOGUE",      style: "Dialogue" },
+  { id: "ACTION",        style: "Action", aliases: ["Stage Direction"] },
+  { id: "LYRIC",         style: "Lyric" },
+  { id: "SONGTITLE",     style: "Song Title" },
+  { id: "SCENEHEADING",  style: "Scene Heading" },
 ];
 
 function findMode(styleName) {
   if (!styleName) return -1;
   const s = styleName.trim().toLowerCase();
-  return MODES.findIndex(m => m.style.toLowerCase() === s);
+  return MODES.findIndex(m => m.style.toLowerCase() === s ||
+    (m.aliases || []).some(a => a.toLowerCase() === s));
 }
 
 function setStatus(text, isError) {

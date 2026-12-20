@@ -16,19 +16,19 @@
       "name": "Mode: Character"
     },
     {
-      "id": "DIALOGUE",
-      "type": "ExecuteFunction",
-      "name": "Mode: Dialogue"
-    },
-    {
       "id": "PARENTHETICAL",
       "type": "ExecuteFunction",
       "name": "Mode: Parenthetical"
     },
     {
-      "id": "STAGEDIRECTION",
+      "id": "DIALOGUE",
       "type": "ExecuteFunction",
-      "name": "Mode: Stage Direction"
+      "name": "Mode: Dialogue"
+    },
+    {
+      "id": "ACTION",
+      "type": "ExecuteFunction",
+      "name": "Mode: Action"
     },
     {
       "id": "LYRIC",
@@ -69,21 +69,21 @@
       }
     },
     {
-      "action": "DIALOGUE",
+      "action": "PARENTHETICAL",
       "key": {
         "default": "Ctrl+Alt+Shift+2",
         "mac": "Command+Alt+Shift+2"
       }
     },
     {
-      "action": "PARENTHETICAL",
+      "action": "DIALOGUE",
       "key": {
         "default": "Ctrl+Alt+Shift+3",
         "mac": "Command+Alt+Shift+3"
       }
     },
     {
-      "action": "STAGEDIRECTION",
+      "action": "ACTION",
       "key": {
         "default": "Ctrl+Alt+Shift+4",
         "mac": "Command+Alt+Shift+4"
