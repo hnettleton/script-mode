@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
   <Id>b80de69b-6a7c-4e04-82b7-9fb4b6ff18cc</Id>
-  <Version>1.1.0.0</Version>
+  <Version>1.1.1.0</Version>
   <ProviderName>Henry</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Script Modes"/>
@@ -88,12 +88,6 @@
                 <Supertip><Title resid="L.LYRIC"/><Description resid="D.LYRIC"/></Supertip>
                 <Icon><bt:Image size="16" resid="I.lyric.16"/><bt:Image size="32" resid="I.lyric.32"/><bt:Image size="80" resid="I.lyric.80"/></Icon>
                 <Action xsi:type="ExecuteFunction"><FunctionName>LYRIC</FunctionName></Action>
-              </Control>
-              <Control xsi:type="Button" id="Btn.SONGTITLE">
-                <Label resid="L.SONGTITLE"/>
-                <Supertip><Title resid="L.SONGTITLE"/><Description resid="D.SONGTITLE"/></Supertip>
-                <Icon><bt:Image size="16" resid="I.song.16"/><bt:Image size="32" resid="I.song.32"/><bt:Image size="80" resid="I.song.80"/></Icon>
-                <Action xsi:type="ExecuteFunction"><FunctionName>SONGTITLE</FunctionName></Action>
               </Control>
               <Control xsi:type="Button" id="Btn.SCENEHEADING">
                 <Label resid="L.SCENEHEADING"/>
