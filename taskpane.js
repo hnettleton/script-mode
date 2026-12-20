@@ -29,15 +29,29 @@ async function applyMode(pick) {
   try {
     await Word.run(async (context) => {
       const paras = context.document.getSelection().paragraphs;
-      paras.load("items/style");
+      paras.load("items/style,items/text");
       await context.sync();
       if (paras.items.length === 0) return;
       const target = MODES[pick(findMode(paras.items[0].style))];
-      paras.items.forEach(p => { p.style = target.style; });
+      const toParen = isParenthetical(target.style);
+      handlingReturn = true;   // our own edits shouldn't trigger the Return logic
+      paras.items.forEach(p => {
+        const text = p.text.trim();
+        const wasParen = isParenthetical(p.style);
+        p.style = target.style;
+        if (toParen && !wasParen) {
+          if (text === "") insertParens(p);
+          else if (!text.startsWith("(")) { p.insertText("(", "Start"); p.insertText(")", "End"); }
+        } else if (!toParen && wasParen && isBlank(text) && text !== "") {
+          p.clear();   // drop an empty "()" when leaving Parenthetical
+        }
+      });
       await context.sync();
+      handlingReturn = false;
       showMode(target.style);
     });
   } catch (err) {
+    handlingReturn = false;
     console.error(err);
     setStatus("Couldn't switch mode. Is this document made from Script Template? (The script styles need to be in the document.)", true);
   }
@@ -80,6 +94,17 @@ const DOUBLE_RETURN = {
 };
 // Modes whose empty lines are removed when you press Return on them. (Lyric is left out, so a blank line can separate verses.)
 const SKIP_EMPTY = ["character", "parenthetical", "dialogue", "action", "stage direction", "song title", "scene heading"];
+// A line counts as empty if it has no text, or only an empty pair of parentheses.
+const isBlank = t => /^\s*(\(\s*\))?\s*$/.test(t || "");
+const isParenthetical = st => (st || "").trim().toLowerCase() === "parenthetical";
+
+// Types "()" into an empty paragraph and puts the cursor between them.
+function insertParens(p) {
+  const open = p.insertText("(", "Start");
+  p.insertText(")", "End");
+  open.getRange("End").select();
+}
+
 let handlingReturn = false;
 
 async function onParagraphAdded(event) {
@@ -96,15 +121,33 @@ async function onParagraphAdded(event) {
         await context.sync();
         if (prev.isNullObject) continue;
         const key = (prev.style || "").trim().toLowerCase();
-        if (!SKIP_EMPTY.includes(key)) continue;
-        // Only when Return was pressed on an empty line and the new line is empty too.
-        if (prev.text.trim() !== "" || p.text.trim() !== "") continue;
         const newKey = (p.style || "").trim().toLowerCase();
-        const target = newKey === key ? DOUBLE_RETURN[key] : null;
-        prev.delete();
-        if (target) p.style = target;
+
+        // Return pressed inside a parenthetical, just before its ")": keep the ")" on the parenthetical line.
+        if (key === "parenthetical" && /^\s*\)/.test(p.text)) {
+          const rest = p.text.replace(/^\s*\)/, "");
+          if (isBlank(prev.text + ")")) prev.delete();      // it was an empty "()": drop the line
+          else prev.insertText(")", "End");
+          if (rest.trim() === "") p.clear(); else p.insertText(rest, "Replace");
+          p.getRange("Start").select();
+          await context.sync();
+          showMode(p.style);
+          continue;
+        }
+
+        let finalStyle = p.style;
+        // Return on an empty line: remove that line, and switch Dialogue/Action on to the next mode.
+        if (SKIP_EMPTY.includes(key) && isBlank(prev.text) && isBlank(p.text)) {
+          const target = newKey === key ? DOUBLE_RETURN[key] : null;
+          prev.delete();
+          if (target) { p.style = target; finalStyle = target; }
+        }
+
+        // A new, empty Parenthetical line gets its parentheses.
+        if (isParenthetical(finalStyle) && p.text.trim() === "") insertParens(p);
+
         await context.sync();
-        showMode(target || p.style);
+        showMode(finalStyle);
       }
     });
   } catch (err) {
