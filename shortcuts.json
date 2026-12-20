@@ -51,63 +51,63 @@
       "action": "NEXTMODE",
       "key": {
         "default": "Ctrl+Alt+Shift+Right",
-        "mac": "Cmd+Alt+Shift+Right"
+        "mac": "Command+Alt+Shift+Right"
       }
     },
     {
       "action": "PREVMODE",
       "key": {
         "default": "Ctrl+Alt+Shift+Left",
-        "mac": "Cmd+Alt+Shift+Left"
+        "mac": "Command+Alt+Shift+Left"
       }
     },
     {
       "action": "CHARACTER",
       "key": {
         "default": "Ctrl+Alt+Shift+1",
-        "mac": "Cmd+Alt+Shift+1"
+        "mac": "Command+Alt+Shift+1"
       }
     },
     {
       "action": "DIALOGUE",
       "key": {
         "default": "Ctrl+Alt+Shift+2",
-        "mac": "Cmd+Alt+Shift+2"
+        "mac": "Command+Alt+Shift+2"
       }
     },
     {
       "action": "PARENTHETICAL",
       "key": {
         "default": "Ctrl+Alt+Shift+3",
-        "mac": "Cmd+Alt+Shift+3"
+        "mac": "Command+Alt+Shift+3"
       }
     },
     {
       "action": "STAGEDIRECTION",
       "key": {
         "default": "Ctrl+Alt+Shift+4",
-        "mac": "Cmd+Alt+Shift+4"
+        "mac": "Command+Alt+Shift+4"
       }
     },
     {
       "action": "LYRIC",
       "key": {
         "default": "Ctrl+Alt+Shift+5",
-        "mac": "Cmd+Alt+Shift+5"
+        "mac": "Command+Alt+Shift+5"
       }
     },
     {
       "action": "SONGTITLE",
       "key": {
         "default": "Ctrl+Alt+Shift+6",
-        "mac": "Cmd+Alt+Shift+6"
+        "mac": "Command+Alt+Shift+6"
       }
     },
     {
       "action": "SCENEHEADING",
       "key": {
         "default": "Ctrl+Alt+Shift+7",
-        "mac": "Cmd+Alt+Shift+7"
+        "mac": "Command+Alt+Shift+7"
       }
     }
   ]
