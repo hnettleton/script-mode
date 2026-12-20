@@ -71,12 +71,15 @@ async function refreshCurrent() {
   } catch (e) { /* ignore */ }
 }
 
-// "Double Return": pressing Return on an empty line in these modes moves on to the next mode.
+// Return on an empty line moves on without leaving a blank line behind.
+// Dialogue and Action continue on Return, so on an empty line they also switch to the next mode.
 const DOUBLE_RETURN = {
   "dialogue": "Action",
   "action": "Character",
   "stage direction": "Character",
 };
+// Modes whose empty lines are removed when you press Return on them. (Lyric is left out, so a blank line can separate verses.)
+const SKIP_EMPTY = ["character", "parenthetical", "dialogue", "action", "stage direction", "song title", "scene heading"];
 let handlingReturn = false;
 
 async function onParagraphAdded(event) {
@@ -93,15 +96,15 @@ async function onParagraphAdded(event) {
         await context.sync();
         if (prev.isNullObject) continue;
         const key = (prev.style || "").trim().toLowerCase();
-        const target = DOUBLE_RETURN[key];
-        if (!target) continue;
+        if (!SKIP_EMPTY.includes(key)) continue;
         // Only when Return was pressed on an empty line and the new line is empty too.
         if (prev.text.trim() !== "" || p.text.trim() !== "") continue;
-        if ((p.style || "").trim().toLowerCase() !== key) continue;
+        const newKey = (p.style || "").trim().toLowerCase();
+        const target = newKey === key ? DOUBLE_RETURN[key] : null;
         prev.delete();
-        p.style = target;
+        if (target) p.style = target;
         await context.sync();
-        showMode(target);
+        showMode(target || p.style);
       }
     });
   } catch (err) {
