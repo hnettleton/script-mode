@@ -1,0 +1,114 @@
+{
+  "actions": [
+    {
+      "id": "PREVMODE",
+      "type": "ExecuteFunction",
+      "name": "Previous Mode"
+    },
+    {
+      "id": "NEXTMODE",
+      "type": "ExecuteFunction",
+      "name": "Next Mode"
+    },
+    {
+      "id": "CHARACTER",
+      "type": "ExecuteFunction",
+      "name": "Mode: Character"
+    },
+    {
+      "id": "DIALOGUE",
+      "type": "ExecuteFunction",
+      "name": "Mode: Dialogue"
+    },
+    {
+      "id": "PARENTHETICAL",
+      "type": "ExecuteFunction",
+      "name": "Mode: Parenthetical"
+    },
+    {
+      "id": "STAGEDIRECTION",
+      "type": "ExecuteFunction",
+      "name": "Mode: Stage Direction"
+    },
+    {
+      "id": "LYRIC",
+      "type": "ExecuteFunction",
+      "name": "Mode: Lyric"
+    },
+    {
+      "id": "SONGTITLE",
+      "type": "ExecuteFunction",
+      "name": "Mode: Song Title"
+    },
+    {
+      "id": "SCENEHEADING",
+      "type": "ExecuteFunction",
+      "name": "Mode: Scene Heading"
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "NEXTMODE",
+      "key": {
+        "default": "Ctrl+Alt+Shift+Right",
+        "mac": "Cmd+Alt+Shift+Right"
+      }
+    },
+    {
+      "action": "PREVMODE",
+      "key": {
+        "default": "Ctrl+Alt+Shift+Left",
+        "mac": "Cmd+Alt+Shift+Left"
+      }
+    },
+    {
+      "action": "CHARACTER",
+      "key": {
+        "default": "Ctrl+Alt+Shift+1",
+        "mac": "Cmd+Alt+Shift+1"
+      }
+    },
+    {
+      "action": "DIALOGUE",
+      "key": {
+        "default": "Ctrl+Alt+Shift+2",
+        "mac": "Cmd+Alt+Shift+2"
+      }
+    },
+    {
+      "action": "PARENTHETICAL",
+      "key": {
+        "default": "Ctrl+Alt+Shift+3",
+        "mac": "Cmd+Alt+Shift+3"
+      }
+    },
+    {
+      "action": "STAGEDIRECTION",
+      "key": {
+        "default": "Ctrl+Alt+Shift+4",
+        "mac": "Cmd+Alt+Shift+4"
+      }
+    },
+    {
+      "action": "LYRIC",
+      "key": {
+        "default": "Ctrl+Alt+Shift+5",
+        "mac": "Cmd+Alt+Shift+5"
+      }
+    },
+    {
+      "action": "SONGTITLE",
+      "key": {
+        "default": "Ctrl+Alt+Shift+6",
+        "mac": "Cmd+Alt+Shift+6"
+      }
+    },
+    {
+      "action": "SCENEHEADING",
+      "key": {
+        "default": "Ctrl+Alt+Shift+7",
+        "mac": "Cmd+Alt+Shift+7"
+      }
+    }
+  ]
+}

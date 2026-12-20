@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+  <Id>b80de69b-6a7c-4e04-82b7-9fb4b6ff18cc</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Henry</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Script Modes"/>
+  <Description DefaultValue="Switch between script formatting modes (Character, Dialogue, Lyric and more) from the ribbon or the keyboard."/>
+  <IconUrl DefaultValue="https://hnettleton.github.io/script-mode/icons/logo-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://hnettleton.github.io/script-mode/icons/logo-64.png"/>
+  <SupportUrl DefaultValue="https://hnettleton.github.io/script-mode/taskpane.html"/>
+  <AppDomains>
+    <AppDomain>https://hnettleton.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="SharedRuntime" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://hnettleton.github.io/script-mode/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <Runtimes>
+          <Runtime resid="Taskpane.Url" lifetime="long"/>
+        </Runtimes>
+        <DesktopFormFactor>
+          <FunctionFile resid="Taskpane.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="ScriptModesTab">
+            <Group id="ScriptModes.Cycle">
+              <Label resid="G.Cycle"/>
+              <Icon><bt:Image size="16" resid="I.logo.16"/><bt:Image size="32" resid="I.logo.32"/><bt:Image size="80" resid="I.logo.80"/></Icon>
+              <Control xsi:type="Button" id="Btn.PREVMODE">
+                <Label resid="L.PREVMODE"/>
+                <Supertip><Title resid="L.PREVMODE"/><Description resid="D.PREVMODE"/></Supertip>
+                <Icon><bt:Image size="16" resid="I.prev.16"/><bt:Image size="32" resid="I.prev.32"/><bt:Image size="80" resid="I.prev.80"/></Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>PREVMODE</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="Btn.NEXTMODE">
+                <Label resid="L.NEXTMODE"/>
+                <Supertip><Title resid="L.NEXTMODE"/><Description resid="D.NEXTMODE"/></Supertip>
+                <Icon><bt:Image size="16" resid="I.next.16"/><bt:Image size="32" resid="I.next.32"/><bt:Image size="80" resid="I.next.80"/></Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>NEXTMODE</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="Btn.PANEL">
+                <Label resid="L.PANEL"/>
+                <Supertip><Title resid="L.PANEL"/><Description resid="D.PANEL"/></Supertip>
+                <Icon><bt:Image size="16" resid="I.panel.16"/><bt:Image size="32" resid="I.panel.32"/><bt:Image size="80" resid="I.panel.80"/></Icon>
+                <Action xsi:type="ShowTaskpane"><TaskpaneId>ScriptModesPane</TaskpaneId><SourceLocation resid="Taskpane.Url"/></Action>
+              </Control>
+            </Group>
+            <Group id="ScriptModes.Modes">
+              <Label resid="G.Modes"/>
+              <Icon><bt:Image size="16" resid="I.logo.16"/><bt:Image size="32" resid="I.logo.32"/><bt:Image size="80" resid="I.logo.80"/></Icon>
+              <Control xsi:type="Button" id="Btn.CHARACTER">
+                <Label resid="L.CHARACTER"/>
+                <Supertip><Title resid="L.CHARACTER"/><Description resid="D.CHARACTER"/></Supertip>
+                <Icon><bt:Image size="16" resid="I.character.16"/><bt:Image size="32" resid="I.character.32"/><bt:Image size="80" resid="I.character.80"/></Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>CHARACTER</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="Btn.DIALOGUE">
+                <Label resid="L.DIALOGUE"/>
+                <Supertip><Title resid="L.DIALOGUE"/><Description resid="D.DIALOGUE"/></Supertip>
+                <Icon><bt:Image size="16" resid="I.dialogue.16"/><bt:Image size="32" resid="I.dialogue.32"/><bt:Image size="80" resid="I.dialogue.80"/></Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>DIALOGUE</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="Btn.PARENTHETICAL">
+                <Label resid="L.PARENTHETICAL"/>
+                <Supertip><Title resid="L.PARENTHETICAL"/><Description resid="D.PARENTHETICAL"/></Supertip>
+                <Icon><bt:Image size="16" resid="I.parenthetical.16"/><bt:Image size="32" resid="I.parenthetical.32"/><bt:Image size="80" resid="I.parenthetical.80"/></Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>PARENTHETICAL</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="Btn.STAGEDIRECTION">
+                <Label resid="L.STAGEDIRECTION"/>
+                <Supertip><Title resid="L.STAGEDIRECTION"/><Description resid="D.STAGEDIRECTION"/></Supertip>
+                <Icon><bt:Image size="16" resid="I.direction.16"/><bt:Image size="32" resid="I.direction.32"/><bt:Image size="80" resid="I.direction.80"/></Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>STAGEDIRECTION</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="Btn.LYRIC">
+                <Label resid="L.LYRIC"/>
+                <Supertip><Title resid="L.LYRIC"/><Description resid="D.LYRIC"/></Supertip>
+                <Icon><bt:Image size="16" resid="I.lyric.16"/><bt:Image size="32" resid="I.lyric.32"/><bt:Image size="80" resid="I.lyric.80"/></Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>LYRIC</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="Btn.SONGTITLE">
+                <Label resid="L.SONGTITLE"/>
+                <Supertip><Title resid="L.SONGTITLE"/><Description resid="D.SONGTITLE"/></Supertip>
+                <Icon><bt:Image size="16" resid="I.song.16"/><bt:Image size="32" resid="I.song.32"/><bt:Image size="80" resid="I.song.80"/></Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>SONGTITLE</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="Btn.SCENEHEADING">
+                <Label resid="L.SCENEHEADING"/>
+                <Supertip><Title resid="L.SCENEHEADING"/><Description resid="D.SCENEHEADING"/></Supertip>
+                <Icon><bt:Image size="16" resid="I.scene.16"/><bt:Image size="32" resid="I.scene.32"/><bt:Image size="80" resid="I.scene.80"/></Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>SCENEHEADING</FunctionName></Action>
+              </Control>
+            </Group>
+            <Label resid="Tab.Label"/>
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="I.character.16" DefaultValue="https://hnettleton.github.io/script-mode/icons/character-16.png"/>
+        <bt:Image id="I.character.32" DefaultValue="https://hnettleton.github.io/script-mode/icons/character-32.png"/>
+        <bt:Image id="I.character.80" DefaultValue="https://hnettleton.github.io/script-mode/icons/character-80.png"/>
+        <bt:Image id="I.dialogue.16" DefaultValue="https://hnettleton.github.io/script-mode/icons/dialogue-16.png"/>
+        <bt:Image id="I.dialogue.32" DefaultValue="https://hnettleton.github.io/script-mode/icons/dialogue-32.png"/>
+        <bt:Image id="I.dialogue.80" DefaultValue="https://hnettleton.github.io/script-mode/icons/dialogue-80.png"/>
+        <bt:Image id="I.direction.16" DefaultValue="https://hnettleton.github.io/script-mode/icons/direction-16.png"/>
+        <bt:Image id="I.direction.32" DefaultValue="https://hnettleton.github.io/script-mode/icons/direction-32.png"/>
+        <bt:Image id="I.direction.80" DefaultValue="https://hnettleton.github.io/script-mode/icons/direction-80.png"/>
+        <bt:Image id="I.logo.16" DefaultValue="https://hnettleton.github.io/script-mode/icons/logo-16.png"/>
+        <bt:Image id="I.logo.32" DefaultValue="https://hnettleton.github.io/script-mode/icons/logo-32.png"/>
+        <bt:Image id="I.logo.80" DefaultValue="https://hnettleton.github.io/script-mode/icons/logo-80.png"/>
+        <bt:Image id="I.lyric.16" DefaultValue="https://hnettleton.github.io/script-mode/icons/lyric-16.png"/>
+        <bt:Image id="I.lyric.32" DefaultValue="https://hnettleton.github.io/script-mode/icons/lyric-32.png"/>
+        <bt:Image id="I.lyric.80" DefaultValue="https://hnettleton.github.io/script-mode/icons/lyric-80.png"/>
+        <bt:Image id="I.next.16" DefaultValue="https://hnettleton.github.io/script-mode/icons/next-16.png"/>
+        <bt:Image id="I.next.32" DefaultValue="https://hnettleton.github.io/script-mode/icons/next-32.png"/>
+        <bt:Image id="I.next.80" DefaultValue="https://hnettleton.github.io/script-mode/icons/next-80.png"/>
+        <bt:Image id="I.panel.16" DefaultValue="https://hnettleton.github.io/script-mode/icons/panel-16.png"/>
+        <bt:Image id="I.panel.32" DefaultValue="https://hnettleton.github.io/script-mode/icons/panel-32.png"/>
+        <bt:Image id="I.panel.80" DefaultValue="https://hnettleton.github.io/script-mode/icons/panel-80.png"/>
+        <bt:Image id="I.parenthetical.16" DefaultValue="https://hnettleton.github.io/script-mode/icons/parenthetical-16.png"/>
+        <bt:Image id="I.parenthetical.32" DefaultValue="https://hnettleton.github.io/script-mode/icons/parenthetical-32.png"/>
+        <bt:Image id="I.parenthetical.80" DefaultValue="https://hnettleton.github.io/script-mode/icons/parenthetical-80.png"/>
+        <bt:Image id="I.prev.16" DefaultValue="https://hnettleton.github.io/script-mode/icons/prev-16.png"/>
+        <bt:Image id="I.prev.32" DefaultValue="https://hnettleton.github.io/script-mode/icons/prev-32.png"/>
+        <bt:Image id="I.prev.80" DefaultValue="https://hnettleton.github.io/script-mode/icons/prev-80.png"/>
+        <bt:Image id="I.scene.16" DefaultValue="https://hnettleton.github.io/script-mode/icons/scene-16.png"/>
+        <bt:Image id="I.scene.32" DefaultValue="https://hnettleton.github.io/script-mode/icons/scene-32.png"/>
+        <bt:Image id="I.scene.80" DefaultValue="https://hnettleton.github.io/script-mode/icons/scene-80.png"/>
+        <bt:Image id="I.song.16" DefaultValue="https://hnettleton.github.io/script-mode/icons/song-16.png"/>
+        <bt:Image id="I.song.32" DefaultValue="https://hnettleton.github.io/script-mode/icons/song-32.png"/>
+        <bt:Image id="I.song.80" DefaultValue="https://hnettleton.github.io/script-mode/icons/song-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://hnettleton.github.io/script-mode/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="L.PREVMODE" DefaultValue="Previous Mode"/>
+        <bt:String id="L.NEXTMODE" DefaultValue="Next Mode"/>
+        <bt:String id="L.CHARACTER" DefaultValue="Character"/>
+        <bt:String id="L.DIALOGUE" DefaultValue="Dialogue"/>
+        <bt:String id="L.PARENTHETICAL" DefaultValue="Parenthetical"/>
+        <bt:String id="L.STAGEDIRECTION" DefaultValue="Stage Direction"/>
+        <bt:String id="L.LYRIC" DefaultValue="Lyric"/>
+        <bt:String id="L.SONGTITLE" DefaultValue="Song Title"/>
+        <bt:String id="L.SCENEHEADING" DefaultValue="Scene Heading"/>
+        <bt:String id="L.PANEL" DefaultValue="Mode Panel"/>
+        <bt:String id="Tab.Label" DefaultValue="Script"/>
+        <bt:String id="G.Cycle" DefaultValue="Switch Mode"/>
+        <bt:String id="G.Modes" DefaultValue="Modes"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="D.PREVMODE" DefaultValue="Switch this paragraph to the previous script mode."/>
+        <bt:String id="D.NEXTMODE" DefaultValue="Switch this paragraph to the next script mode."/>
+        <bt:String id="D.CHARACTER" DefaultValue="Character name, left-aligned at 2.5 in."/>
+        <bt:String id="D.DIALOGUE" DefaultValue="Spoken lines, full width."/>
+        <bt:String id="D.PARENTHETICAL" DefaultValue="Short acting note inside dialogue."/>
+        <bt:String id="D.STAGEDIRECTION" DefaultValue="Italic stage direction, indented 2 in."/>
+        <bt:String id="D.LYRIC" DefaultValue="Sung lines, caps, indented 1 in."/>
+        <bt:String id="D.SONGTITLE" DefaultValue="Song number and title."/>
+        <bt:String id="D.SCENEHEADING" DefaultValue="Act and scene heading."/>
+        <bt:String id="D.PANEL" DefaultValue="Show the panel with the current mode and all shortcuts."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+  <ExtendedOverrides Url="https://hnettleton.github.io/script-mode/shortcuts.json"/>
+</OfficeApp>
