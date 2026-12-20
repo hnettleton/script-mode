@@ -29,6 +29,10 @@ Mode order: 1 Character, 2 Parenthetical, 3 Dialogue, 4 Action, 5 Lyric, 6 Song 
 
 The first time you press a shortcut that Word or macOS already uses, Word asks which one should win. Word remembers your choice.
 
+## Typing flow
+
+Return moves Character → Parenthetical → Dialogue. In Dialogue and Action, Return starts another line of the same kind. Press Return on an empty line to move on: Dialogue → Action → Character.
+
 ## Notes
 
 - The add-in switches between the styles in Script Template. A document that wasn't made from the template won't have those styles, and the panel will tell you so.

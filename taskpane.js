@@ -71,7 +71,61 @@ async function refreshCurrent() {
   } catch (e) { /* ignore */ }
 }
 
+// "Double Return": pressing Return on an empty line in these modes moves on to the next mode.
+const DOUBLE_RETURN = {
+  "dialogue": "Action",
+  "action": "Character",
+  "stage direction": "Character",
+};
+let handlingReturn = false;
+
+async function onParagraphAdded(event) {
+  if (handlingReturn) return;
+  if (event && event.source && event.source !== "Local") return;
+  handlingReturn = true;
+  try {
+    await Word.run(async (context) => {
+      for (const id of (event.paragraphIds || [])) {
+        const p = context.document.getParagraphByUniqueLocalId(id);
+        const prev = p.getPreviousOrNullObject();
+        p.load("style,text");
+        prev.load("style,text");
+        await context.sync();
+        if (prev.isNullObject) continue;
+        const key = (prev.style || "").trim().toLowerCase();
+        const target = DOUBLE_RETURN[key];
+        if (!target) continue;
+        // Only when Return was pressed on an empty line and the new line is empty too.
+        if (prev.text.trim() !== "" || p.text.trim() !== "") continue;
+        if ((p.style || "").trim().toLowerCase() !== key) continue;
+        prev.delete();
+        p.style = target;
+        await context.sync();
+        showMode(target);
+      }
+    });
+  } catch (err) {
+    console.error(err);
+  } finally {
+    handlingReturn = false;
+  }
+}
+
+async function watchReturns() {
+  if (!Office.context.requirements.isSetSupported("WordApi", "1.6")) return;
+  try {
+    await Word.run(async (context) => {
+      context.document.onParagraphAdded.add(onParagraphAdded);
+      await context.sync();
+    });
+  } catch (err) { console.error(err); }
+}
+
 Office.onReady(() => {
+  // Load the add-in automatically whenever Word opens a document, so double Return always works.
+  try { Office.addin.setStartupBehavior(Office.StartupBehavior.load); } catch (e) { /* older Word */ }
+  watchReturns();
+
   Office.actions.associate("NEXTMODE", action(() => applyMode(next)));
   Office.actions.associate("PREVMODE", action(() => applyMode(prev)));
   MODES.forEach((m, i) => Office.actions.associate(m.id, action(() => applyMode(() => i))));
