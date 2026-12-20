@@ -7,31 +7,35 @@
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
   <script src="taskpane.js"></script>
   <style>
-    body { font: 14px/1.4 -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 14px; color: #222; }
-    h1 { font-size: 15px; margin: 0 0 4px; }
-    .now { background: #f4ecee; border-radius: 6px; padding: 8px 10px; margin: 8px 0 14px; }
-    .now strong { color: #7a1c2e; }
-    .cycle { display: flex; gap: 6px; margin-bottom: 12px; }
-    .cycle button { flex: 1; }
-    button { font: inherit; padding: 7px 10px; border: 1px solid #ccc; background: #fff; border-radius: 6px; cursor: pointer; }
-    button:hover { border-color: #7a1c2e; }
-    #modes { display: flex; flex-direction: column; gap: 5px; }
-    #modes button { display: flex; justify-content: space-between; align-items: center; text-align: left; }
-    #modes button.active { background: #7a1c2e; color: #fff; border-color: #7a1c2e; }
-    kbd { font: 11px ui-monospace, Menlo, monospace; opacity: .7; }
-    #status.error { color: #b00020; margin-top: 10px; }
-    p.hint { font-size: 12px; color: #666; margin-top: 14px; }
+    body { font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 16px 12px; color: #242424; background: #fff; }
+    .label { font-size: 12px; color: #616161; margin: 0 4px 4px; }
+    .now { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 16px; }
+    #current { font-size: 20px; font-weight: 600; }
+    .arrows { display: flex; gap: 4px; }
+    .arrows button { width: 32px; height: 32px; padding: 0; font-size: 18px; line-height: 1; color: #424242; }
+    button { font: inherit; background: transparent; border: 1px solid transparent; border-radius: 4px; cursor: pointer; color: #242424; }
+    button:hover { background: #f5f5f5; }
+    button:active { background: #e0e0e0; }
+    .arrows button { border-color: #d1d1d1; }
+    #modes { display: flex; flex-direction: column; border-top: 1px solid #e0e0e0; padding-top: 8px; }
+    #modes button { display: flex; justify-content: space-between; align-items: center; text-align: left; padding: 7px 10px; border-left: 3px solid transparent; border-radius: 0 4px 4px 0; }
+    #modes button.active { background: #ebf3fc; border-left-color: #185abd; font-weight: 600; }
+    kbd { font: 12px -apple-system, "Segoe UI", sans-serif; color: #707070; font-weight: 400; }
+    #status.error { color: #c50f1f; font-size: 12px; margin: 10px 4px 0; }
+    .hint { font-size: 12px; color: #707070; margin: 14px 4px 0; }
   </style>
 </head>
 <body>
-  <h1>Script Modes</h1>
-  <div class="now">Current mode: <strong id="current">—</strong></div>
-  <div class="cycle">
-    <button id="prev">← Previous <kbd><span class="mod"></span>←</kbd></button>
-    <button id="next">Next → <kbd><span class="mod"></span>→</kbd></button>
+  <div class="label">Current mode</div>
+  <div class="now">
+    <span id="current">—</span>
+    <div class="arrows">
+      <button id="prev" title="Previous mode">‹</button>
+      <button id="next" title="Next mode">›</button>
+    </div>
   </div>
   <div id="modes"></div>
   <div id="status"></div>
-  <p class="hint">Shortcuts and the Script tab on the ribbon work even when this panel is closed. Enter still moves you through the template's natural flow (Character → Dialogue, and so on).</p>
+  <p class="hint">Cycle with <span class="mod"></span>← and <span class="mod"></span>→.</p>
 </body>
 </html>
