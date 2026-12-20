@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
   <Id>b80de69b-6a7c-4e04-82b7-9fb4b6ff18cc</Id>
-  <Version>1.2.2.0</Version>
+  <Version>1.2.3.0</Version>
   <ProviderName>Henry</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Script Modes"/>
@@ -89,10 +89,6 @@
                 <Icon><bt:Image size="16" resid="I.scene.16"/><bt:Image size="32" resid="I.scene.32"/><bt:Image size="80" resid="I.scene.80"/></Icon>
                 <Action xsi:type="ExecuteFunction"><FunctionName>SCENEHEADING</FunctionName></Action>
               </Control>
-            </Group>
-            <Group id="ScriptModes.View">
-              <Label resid="G.View"/>
-              <Icon><bt:Image size="16" resid="I.panel.16"/><bt:Image size="32" resid="I.panel.32"/><bt:Image size="80" resid="I.panel.80"/></Icon>
               <Control xsi:type="Button" id="Btn.PANEL">
                 <Label resid="L.PANEL"/>
                 <Supertip><Title resid="L.PANEL"/><Description resid="D.PANEL"/></Supertip>
@@ -159,7 +155,6 @@
         <bt:String id="Tab.Label" DefaultValue="Script"/>
         <bt:String id="G.Cycle" DefaultValue="Mode"/>
         <bt:String id="G.Modes" DefaultValue="Styles"/>
-        <bt:String id="G.View" DefaultValue="View"/>
       </bt:ShortStrings>
       <bt:LongStrings>
         <bt:String id="D.PREVMODE" DefaultValue="Switch this paragraph to the previous script mode."/>
